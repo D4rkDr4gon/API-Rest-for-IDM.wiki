@@ -1,112 +1,104 @@
-Aquí te dejo un manual de uso para la API junto con ejemplos de CURL para cada uno de los endpoints y un ejemplo de cómo se almacenaría un usuario en la API:
+>
+---
 
-## Manual de Uso de la API
+# Manual de Uso de la API de Usuarios
 
-La API proporciona endpoints para manejar usuarios. Puedes realizar las siguientes operaciones:
+Esta API permite gestionar información de usuarios, como nombres, direcciones de correo electrónico, direcciones físicas, números de teléfono, sitios web y detalles de la empresa.
 
-### Obtener todos los usuarios
+## Obtener todos los usuarios
 
-```bash
-curl -X GET http://172.17.1.1:5000/api/usuarios
-```
+### Método: GET
+- **URL**: `/api/usuarios`
+- **Descripción**: Devuelve todos los usuarios almacenados.
+- **Ejemplo de uso con CURL**:
+  ```bash
+  curl -X GET http://172.17.1.1:5000/api/usuarios
+  ```
 
-### Obtener un usuario por su ID
+## Obtener un usuario por su nombre de usuario
 
-```bash
-curl -X GET http://172.17.1.1:5000/api/usuarios/1
-```
+### Método: GET
+- **URL**: `/api/usuarios/<username>`
+- **Descripción**: Devuelve un usuario específico buscado por su nombre de usuario.
+- **Ejemplo de uso con CURL**:
+  ```bash
+  curl -X GET http://172.17.1.1:5000/api/usuarios/Bret
+  ```
 
-### Crear un nuevo usuario
+## Crear un nuevo usuario
 
-```bash
-curl -X POST -H "Content-Type: application/json" -d '{
-    "id": 1,
-    "FirstName": "Leanne",
-    "LastName": "Graham",
-    "username": "Bret",
-    "email": "Sincere@april.biz",
-    "address": {
-        "street": "Kulas Light",
-        "suite": "Apt. 556",
-        "city": "Gwenborough",
-        "zipcode": "92998-3874",
-        "geo": {
-            "lat": "-37.3159",
-            "lng": "81.1496"
-        }
-    },
-    "phone": ["1-770-736-8031 x56442", "1-770-736-8032"],
-    "website": ["hildegard.org", "example.com"],
-    "company": {
-        "name": "Romaguera-Crona",
-        "catchPhrase": "Multi-layered client-server neural-net",
-        "bs": "harness real-time e-markets"
-    }
-}' http://172.17.1.1:5000/api/usuarios
-```
+### Método: POST
+- **URL**: `/api/usuarios`
+- **Descripción**: Crea un nuevo usuario con la información proporcionada en el cuerpo de la solicitud.
+- **Ejemplo de uso con CURL**:
+  ```bash
+  curl -X POST -H "Content-Type: application/json" -d '{
+      "FirstName": "Leanne",
+      "LastName": "Graham",
+      "username": "Bret",
+      "email": "Sincere@april.biz",
+      "address": {
+          "street": "Kulas Light",
+          "suite": "Apt. 556",
+          "city": "Gwenborough",
+          "zipcode": "92998-3874",
+          "geo": {
+              "lat": "-37.3159",
+              "lng": "81.1496"
+          }
+      },
+      "phone": "1-770-736-8031 x56442",
+      "website": "hildegard.org",
+      "company": {
+          "name": "Romaguera-Crona",
+          "catchPhrase": "Multi-layered client-server neural-net",
+          "bs": "harness real-time e-markets"
+      }
+  }' http://172.17.1.1:5000/api/usuarios
+  ```
 
-### Actualizar un usuario existente por su ID
+## Actualizar un usuario existente
 
-```bash
-curl -X PUT -H "Content-Type: application/json" -d '{
-    "id": 1,
-    "FirstName": "Leanne Updated",
-    "LastName": "Graham Updated",
-    "username": "Bret Updated",
-    "email": "Updated@april.biz",
-    "address": {
-        "street": "Kulas Light Updated",
-        "suite": "Apt. 556 Updated",
-        "city": "Gwenborough Updated",
-        "zipcode": "92998-3874 Updated",
-        "geo": {
-            "lat": "-37.3159",
-            "lng": "81.1496"
-        }
-    },
-    "phone": ["1-770-736-8031 x56442 Updated", "1-770-736-8032 Updated"],
-    "website": ["hildegard.org Updated", "example.com Updated"],
-    "company": {
-        "name": "Romaguera-Crona Updated",
-        "catchPhrase": "Multi-layered client-server neural-net Updated",
-        "bs": "harness real-time e-markets Updated"
-    }
-}' http://172.17.1.1:5000/api/usuarios/1
-```
+### Método: PUT
+- **URL**: `/api/usuarios/<username>`
+- **Descripción**: Actualiza la información de un usuario existente identificado por su nombre de usuario.
+- **Ejemplo de uso con CURL**:
+  ```bash
+  curl -X PUT -H "Content-Type: application/json" -d '{
+      "FirstName": "Leanne",
+      "LastName": "Graham",
+      "username": "Bret",
+      "email": "Sincere@april.biz",
+      "address": {
+          "street": "Kulas Light",
+          "suite": "Apt. 556",
+          "city": "Gwenborough",
+          "zipcode": "92998-3874",
+          "geo": {
+              "lat": "-37.3159",
+              "lng": "81.1496"
+          }
+      },
+      "phone": "1-770-736-8031 x56442",
+      "website": "hildegard.org",
+      "company": {
+          "name": "Romaguera-Crona",
+          "catchPhrase": "Multi-layered client-server neural-net",
+          "bs": "harness real-time e-markets"
+      }
+  }' http://172.17.1.1:5000/api/usuarios/Bret
+  ```
 
-### Eliminar un usuario existente por su ID
+## Eliminar un usuario existente
 
-```bash
-curl -X DELETE http://172.17.1.1:5000/api/usuarios/1
-```
+### Método: DELETE
+- **URL**: `/api/usuarios/<username>`
+- **Descripción**: Elimina un usuario existente identificado por su nombre de usuario.
+- **Ejemplo de uso con CURL**:
+  ```bash
+  curl -X DELETE http://172.17.1.1:5000/api/usuarios/Bret
+  ```
 
-### Ejemplo de Usuario
+---
 
-```json
-{
-    "id": 1,
-    "FirstName": "Leanne",
-    "LastName": "Graham",
-    "username": "Bret",
-    "email": "Sincere@april.biz",
-    "address": {
-        "street": "Kulas Light",
-        "suite": "Apt. 556",
-        "city": "Gwenborough",
-        "zipcode": "92998-3874",
-        "geo": {
-            "lat": "-37.3159",
-            "lng": "81.1496"
-        }
-    },
-    "phone": ["1-770-736-8031 x56442", "1-770-736-8032"],
-    "website": ["hildegard.org", "example.com"],
-    "company": {
-        "name": "Romaguera-Crona",
-        "catchPhrase": "Multi-layered client-server neural-net",
-        "bs": "harness real-time e-markets"
-    }
-}
-```
-
-Este es un ejemplo de cómo se almacena un usuario en la API. Puedes enviar una solicitud POST con estos datos para agregar un nuevo usuario a la base de datos.
+<
